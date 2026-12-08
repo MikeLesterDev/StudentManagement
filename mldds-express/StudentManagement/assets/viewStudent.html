@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <main class="page-container">
+        <header class="page-header">
+            <div class="management-header-row">
+                <h1>Student Management</h1>
+                <nav class="management-switch" aria-label="Management section">
+                    <a class="switch-option active" href="/students">Students</a>
+                    <a class="switch-option" href="/teachers">Teachers</a>
+                </nav>
+                <button id="logout-button" class="logout-button" type="button">Log out</button>
+            </div>
+        </header>
+
+        <section class="add-student-panel" aria-labelledby="add-student-title">
+            <div class="section-heading">
+                <h2 id="add-student-title">Add Student</h2>
+                <button class="add-student-submit" type="submit" form="add-student-form">Add Student</button>
+            </div>
+            <form id="add-student-form" class="add-student-form">
+                <div class="form-field">
+                    <label for="student-name">Name</label>
+                    <input id="student-name" type="text" name="name" required>
+                </div>
+                <div class="form-field">
+                    <label for="student-email">Email</label>
+                    <input id="student-email" type="email" name="email" required>
+                </div>
+                <div class="form-field">
+                    <label for="student-course">Course</label>
+                    <input id="student-course" type="text" name="course" required>
+                </div>
+                <div class="form-field">
+                    <label for="student-year-level">Year Level</label>
+                    <input id="student-year-level" type="number" name="yearLevel" min="1" max="4" required>
+                </div>
+            </form>
+        </section>
+
+        <section class="student-list-section" aria-labelledby="student-list-title">
+            <div class="list-toolbar">
+                <h2 id="student-list-title">Student List</h2>
+                <form class="search-form" action="/students" method="GET">
+                    <input id="search" type="text" name="search" aria-label="Filter students by ID">
+                    <button type="submit">Filter</button>
+                    <button id="reset-search" class="secondary-button" type="button">Reset</button>
+                </form>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Year Level</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-rows"></tbody>
+                </table>
+            </div>
+            <nav id="student-pagination" class="pagination" aria-label="Student list pages"></nav>
+        </section>
+
+    </main>
+
+    <dialog id="edit-student-modal" class="student-modal" aria-labelledby="edit-student-title">
+        <div class="modal-heading">
+            <div>
+                <p class="modal-eyebrow">Student record</p>
+                <h2 id="edit-student-title">Edit Student</h2>
+            </div>
+            <button id="close-edit-modal" class="close-modal" type="button" aria-label="Close edit form">&times;</button>
+        </div>
+        <form id="edit-student-form">
+            <div class="form-field">
+                <label for="edit-student-name">Name</label>
+                <input id="edit-student-name" type="text" name="name" required>
+            </div>
+            <div class="form-field">
+                <label for="edit-student-email">Email</label>
+                <input id="edit-student-email" type="email" name="email" required>
+            </div>
+            <div class="form-field">
+                <label for="edit-student-course">Course</label>
+                <input id="edit-student-course" type="text" name="course" required>
+            </div>
+            <div class="form-field">
+                <label for="edit-student-year-level">Year Level</label>
+                <input id="edit-student-year-level" type="number" name="yearLevel" min="1" max="4" required>
+            </div>
+            <div class="modal-actions">
+                <button id="cancel-edit-modal" class="secondary-button" type="button">Cancel</button>
+                <button type="submit">Save Changes</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="/login.js" defer></script>
+    <script src="/student-teacher-ui.js" defer></script>
+</body>
+</html>
