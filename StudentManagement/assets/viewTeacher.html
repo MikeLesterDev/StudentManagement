@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <main class="page-container">
+        <header class="page-header">
+            <div class="management-header-row">
+                <h1>Teacher Management</h1>
+                <nav class="management-switch" aria-label="Management section">
+                    <a class="switch-option" href="/students">Students</a>
+                    <a class="switch-option active" href="/teachers">Teachers</a>
+                </nav>
+                <button id="logout-button" class="logout-button" type="button">Log out</button>
+            </div>
+        </header>
+        <section class="add-student-panel" aria-labelledby="add-teacher-title">
+            <div class="section-heading">
+                <h2 id="add-teacher-title">Add Teacher</h2>
+                <button class="add-student-submit" type="submit" form="add-teacher-form">Add Teacher</button>
+            </div>
+            <form id="add-teacher-form" class="add-student-form">
+                <div class="form-field"><label for="teacher-name">Name</label><input id="teacher-name" name="name" required></div>
+                <div class="form-field"><label for="teacher-email">Email</label><input id="teacher-email" type="email" name="email" required></div>
+                <div class="form-field"><label for="teacher-subject">Subject</label><input id="teacher-subject" name="subject" required></div>
+            </form>
+        </section>
+        <section class="student-list-section" aria-labelledby="teacher-list-title">
+            <div class="list-toolbar">
+                <h2 id="teacher-list-title">Teacher List</h2>
+                <form class="search-form">
+                    <input id="teacher-search" type="text" aria-label="Filter teachers by ID"><button type="submit">Filter</button>
+                    <button id="reset-teacher-search" class="secondary-button" type="button">Reset</button>
+                </form>
+            </div>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="teacher-rows"></tbody>
+            </table>
+        </div>
+            <nav id="teacher-pagination" class="pagination" aria-label="Teacher list pages"></nav>
+        </section>
+    </main>
+
+    <dialog id="edit-teacher-modal" class="student-modal" aria-labelledby="edit-teacher-title">
+        <div class="modal-heading"><div>
+            <p class="modal-eyebrow">Teacher record</p>
+            <h2 id="edit-teacher-title">Edit Teacher</h2>
+    </div>
+        <button id="close-teacher-modal" class="close-modal" type="button" aria-label="Close edit form">&times;</button>
+    </div>
+        <form id="edit-teacher-form">
+            <div class="form-field">
+                <label for="edit-teacher-name">Name</label>
+                <input id="edit-teacher-name" name="name" required>
+            </div>
+            <div class="form-field">
+                <label for="edit-teacher-email">Email</label>
+                <input id="edit-teacher-email" type="email" name="email" required>
+            </div>
+            <div class="form-field">
+                <label for="edit-teacher-subject">Subject</label>
+                <input id="edit-teacher-subject" name="subject" required></div>
+            <div class="modal-actions">
+                <button id="cancel-teacher-modal" class="secondary-button" type="button">Cancel</button><button type="submit">Save Changes</button>
+            </div>
+        </form>
+    </dialog>
+    <script src="/login.js" defer></script>
+    <script src="/student-teacher-ui.js" defer></script>
+</body>
+</html>

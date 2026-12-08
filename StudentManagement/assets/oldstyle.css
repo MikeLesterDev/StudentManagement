@@ -1,0 +1,73 @@
+body 
+{
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    background-color: #f4f6f8;
+}
+
+h1 
+{
+    color: blue;
+}
+
+form 
+{
+    width: 350px;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #cccccc;
+}
+
+.delete-form 
+{
+    width: auto;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+}
+
+.search-form 
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 450px;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+}
+
+.search-form input 
+{
+    flex: 1;
+    width: auto;
+}
+
+input 
+{
+    width: 95%;
+    padding: 8px;
+}
+
+button 
+{
+    padding: 8px 12px;
+    color: white;
+    background-color: blue;
+    border: none;
+}
+
+a 
+{
+    color: blue;
+}
+
+.action-button
+{
+    display: inline-block;
+    padding: 8px 12px;
+    color: white;
+    background-color: blue;
+    text-decoration: none;
+}
+
